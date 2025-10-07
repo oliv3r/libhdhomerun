@@ -203,7 +203,7 @@ static int channelscan_detect_programs(struct hdhomerun_channelscan_t *scan, str
 		}
 
 		if (memcmp(&result->programs[program_count], &program, sizeof(program)) != 0) {
-			memcpy(&result->programs[program_count], &program, sizeof(program));
+			memmove(&result->programs[program_count], &program, sizeof(program));
 			*pchanged = true;
 		}
 
